@@ -1,0 +1,1270 @@
+{
+  "app": {
+    "name": "Network Series",
+    "tagline": "Learn networking from zero — in Arabic, by doing",
+    "demo": "Interactive learning course — all examples and questions are for practice only",
+    "home": "Home",
+    "lessons": "Lessons",
+    "calculator": "Calculator",
+    "back": "Back",
+    "nextLesson": "Next lesson",
+    "prevLesson": "Previous lesson",
+    "markComplete": "I finished the lesson — mark as complete",
+    "completed": "Completed ✓",
+    "locked": "Locked — finish the previous lesson first",
+    "lessonOf": "Lesson",
+    "min": "min",
+    "startCourse": "Start the course",
+    "continueCourse": "Continue where you left off",
+    "resetProgress": "Reset my progress",
+    "resetDone": "Progress reset",
+    "yourProgress": "Your progress",
+    "lessonsDone": "lessons done",
+    "quizScore": "Your quiz score",
+    "language": "Language"
+  },
+  "hero": {
+    "badge": "From topology to subnetting — step by step",
+    "titleA": "Networking",
+    "titleB": "made simple",
+    "subtitle": "12 lessons in Arabic, with examples from your daily life, a real subnetting calculator and a quiz after every lesson. You will not memorize — you will understand and practice hands-on.",
+    "stat1": "interactive lessons",
+    "stat2": "quiz questions",
+    "stat3": "hands-on tools",
+    "stat4": "zero memorization"
+  },
+  "how": {
+    "title": "How does this course work?",
+    "s1h": "1 — Hear the idea",
+    "s1b": "Every lesson starts with a simple explanation in Arabic, no complicated jargon. The idea first, then the details.",
+    "s2h": "2 — Try it yourself",
+    "s2b": "A subnetting calculator, a DNS simulator, a firewall lab — every lesson has an interactive tool to practice what you learned.",
+    "s3h": "3 — Test yourself",
+    "s3b": "A quiz after every lesson with instant feedback. Pass it to unlock the next lesson and continue the journey.",
+    "note": "Lessons unlock in order — finish one to open the next. Your progress is saved on your device."
+  },
+  "lessons": {
+    "topology": {
+      "title": "Topology — The Shape of the Network",
+      "short": "How are devices connected to each other?",
+      "minutes": "8",
+      "intro": "Before we talk about anything in networking, we need the big picture: how are the devices in a network connected to each other? Topology is the shape of those connections — and it decides the network speed, and whether one device failing brings the whole network down.",
+      "sections": [
+        {
+          "h": "What is topology?",
+          "b": "Topology is how devices and cables are arranged inside a network. Think of it like a road map: some roads connect every house to every other house, and some connect all houses to one point in the middle. Networks work exactly the same way."
+        },
+        {
+          "h": "Star",
+          "b": "Every device connects to one central device — usually a switch or a router. This is the most popular topology in the world: if one device fails, the rest of the network keeps working. The only weakness: if the central device fails, the whole network goes down."
+        },
+        {
+          "h": "Bus, Ring and Mesh",
+          "b": "In a Bus, all devices share one cable — cheap, but if the cable breaks the whole network stops. In a Ring, devices form a circle and each one passes data to the next. In a Mesh, every device connects to every other device — very expensive, but almost impossible to bring down, used in military and bank networks."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "Your home network: the router sits in the middle, and the phones, laptop and TV all connect to it. That is a Star topology — and if one phone disconnects, the other devices do not even notice."
+      },
+      "tip": "In the exam: Star is the most used topology in companies. If they ask about its weakness, the answer is: the single point of failure — the central device.",
+      "tryIt": "Try it yourself: click each topology and see its shape"
+    },
+    "ip": {
+      "title": "The IP Address",
+      "short": "The address of every device on the network",
+      "minutes": "10",
+      "intro": "Every device on a network must have an address — without it, nobody can reach it. That address is called an IP Address. Without one, your device does not exist on the network, like a house with no address: nobody can send it a letter.",
+      "sections": [
+        {
+          "h": "The IP is like a home address",
+          "b": "An IP address has 4 parts separated by dots, like 192.168.1.10. Each part is a number from 0 to 255. The first part identifies the network, and the last part identifies the device itself inside that network."
+        },
+        {
+          "h": "The four octets",
+          "b": "Each part is called an octet — 8 bits, which means 256 possible values (0 to 255). That is why a full IP address is 32 bits: 4 parts × 8 bits. 255 is the biggest number you can write in one octet."
+        },
+        {
+          "h": "Public and private",
+          "b": "There are private addresses for internal networks, like 192.168.x.x and 10.x.x.x — they repeat in every home and company in the world and never go out to the internet. And there are public addresses, unique across the whole internet — the one your router gets from your internet provider."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "Your phone on Wi-Fi has 192.168.1.15, and the laptop has 192.168.1.20. The first three parts are the same (192.168.1) because they are on the same network, and the last part is different because every device has its own number."
+      },
+      "tip": "Remember: 192.168.x.x, 10.x.x.x and 172.16.x.x are private addresses, and they repeat everywhere.",
+      "tryIt": "Try it yourself: type any IP and see its octets"
+    },
+    "dhcp": {
+      "title": "DHCP — The Address Giver",
+      "short": "Who gives your device its IP address?",
+      "minutes": "9",
+      "intro": "Imagine if every employee in a company had to go and pick their own office number and write it on the door — chaos! Networks are the same: we cannot type an IP address by hand on every device. That is where DHCP comes in: a small server whose job is to hand out IP addresses to devices automatically.",
+      "sections": [
+        {
+          "h": "Why not type the IP by hand?",
+          "b": "Because you might make a mistake and type a duplicate address — two devices with the same address means neither of them works. And in networks with thousands of devices, doing it by hand is impossible. DHCP hands out the address and makes sure it is not a duplicate."
+        },
+        {
+          "h": "DORA — the four steps",
+          "b": "The process runs in 4 steps: Discover — the device shouts: is anyone here handing out addresses? Offer — the server replies: take this address. Request — the device says: OK, I want this one. Acknowledge — the server confirms: congratulations, the address is yours."
+        },
+        {
+          "h": "The lease",
+          "b": "The address does not belong to the device forever — it is a lease for a limited time, usually 24 hours. If the device is still on, it renews the lease automatically. And if it leaves the network, the address goes back to the server and gets handed to another device."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "When your phone joins the Wi-Fi in a café: within seconds it gets an IP address from the router without you doing anything — that is DHCP working. Try turning Wi-Fi off and on again, and you may find the address changed — because you got a new lease."
+      },
+      "tip": "Remember DORA: Discover, Offer, Request, Acknowledge — the four steps that appear in every exam.",
+      "tryIt": "Try it yourself: walk through the DORA steps in order"
+    },
+    "dns": {
+      "title": "DNS — The Internet's Phone Book",
+      "short": "How does google.com become a number?",
+      "minutes": "9",
+      "intro": "You type google.com, but computers do not understand letters — they only understand numbers. Someone has to translate the name into an IP address. That someone is DNS: a huge phone book for the whole internet that turns names we remember into numbers devices understand.",
+      "sections": [
+        {
+          "h": "Why names at all?",
+          "b": "Because your brain remembers google.com easily, but it will never remember 142.250.185.78. DNS exists so you deal with names, devices deal with numbers — and the translation happens in a fraction of a second."
+        },
+        {
+          "h": "The journey of a question — from name to IP",
+          "b": "Your device asks your internet provider's DNS resolver. If it does not know, it asks the Root Servers, then the .com servers, then Google's own authoritative server. Each one points to the next until it reaches the right address."
+        },
+        {
+          "h": "The cache",
+          "b": "For speed, the answer is saved for a while (cache) — on your device and at your provider. That is why the second time you open the same site it loads faster: the translation is ready and the whole journey is not needed again."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "Type facebook.com in your browser: your device asks DNS for its address, gets a number like 157.240.1.35, then goes to that number to fetch the page. You saw the name, and the device dealt with the number."
+      },
+      "tip": "If DNS goes down, the whole internet looks dead — even though the cables are fine. Because without translating names, no device knows where to go.",
+      "tryIt": "Try it yourself: run a DNS lookup and watch the journey"
+    },
+    "port": {
+      "title": "The Port — The Service Door",
+      "short": "The address gets you to the building, the port gets you to the apartment",
+      "minutes": "8",
+      "intro": "The IP address delivers data to the right device — but one device runs many services at the same time: a website, email, calls. How does the data know which service it is going to? That is the port's job: the door number each service listens on.",
+      "sections": [
+        {
+          "h": "The port is like an apartment number",
+          "b": "The IP is the building address, and the port is the apartment number. If you send a letter to the building with no apartment number, nobody knows where to deliver it. Same idea: data reaches the device by IP, then the port decides which service receives it."
+        },
+        {
+          "h": "The most famous ports",
+          "b": "80 for normal websites (HTTP), and 443 for secure websites (HTTPS) — the ones you see every day. 53 for DNS, 25 for email, and 22 for remote server access. These numbers are fixed and agreed on worldwide."
+        },
+        {
+          "h": "TCP and UDP",
+          "b": "There are two transport types: TCP guarantees everything arrives in order — like registered mail, slower but guaranteed. UDP is fast and does not wait for confirmation — like radio, perfect for calls and video where speed matters more than perfection."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "When you open an https site, the browser goes to the server on port 443. And when you open a normal http site, it goes to port 80. Same server, same IP — but the port decides the service."
+      },
+      "tip": "Remember: 80 = HTTP, 443 = HTTPS, 53 = DNS. These three appear in every exam.",
+      "tryIt": "Try it yourself: click a port and see its service"
+    },
+    "firewall": {
+      "title": "The Firewall — The Network's Guard",
+      "short": "Who decides who gets in and who stays out?",
+      "minutes": "9",
+      "intro": "Imagine a building with no doorman: anyone can walk into any apartment at any time. The firewall is the network's doorman: standing at the door with a list of rules, deciding for every data packet: in or out?",
+      "sections": [
+        {
+          "h": "The rules — allow and deny",
+          "b": "The firewall works with written rules: for example, 'allow port 443' and 'block port 23'. Every packet is checked against the rules in order, and the first rule that matches is the one applied. If no rule matches, the default rule usually blocks."
+        },
+        {
+          "h": "Stateful — it remembers everything",
+          "b": "The modern firewall is stateful: it remembers connections that started from inside. If you requested a page from outside, it knows the reply is coming back to you and allows it. But if someone from outside tries to start a connection on their own — it is blocked immediately."
+        },
+        {
+          "h": "The firewall is not magic",
+          "b": "The firewall protects against unauthorized access, but not against everything: if you download a file with a virus yourself, or type your password into a fake site — the firewall will not stop you, because you opened the door yourself."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "A company allows its employees to open websites on port 443, and blocks port 23 (Telnet) because it sends passwords without encryption. Those are two firewall rules — and all other packets are blocked by default."
+      },
+      "tip": "The golden rule: Default Deny — block everything, and allow only what you really need.",
+      "tryIt": "Try it yourself: test packets against the firewall rules"
+    },
+    "nat": {
+      "title": "NAT — The Address Translator",
+      "short": "How do 100 devices reach the internet with one address?",
+      "minutes": "9",
+      "intro": "Public IP addresses are limited — not enough for every device in the world. The solution? Each network goes out to the internet with one public address, while the devices inside use private addresses. The one doing the translation between them is NAT.",
+      "sections": [
+        {
+          "h": "The problem: addresses ran out",
+          "b": "The internet was designed on IPv4 — only about 4 billion addresses. And the world has far more devices than that. Without NAT, the internet would have stopped working years ago. NAT lets one public address serve a whole network."
+        },
+        {
+          "h": "The translation table",
+          "b": "The router keeps a table: every device inside the network has a private address and a port, and when it requests something from the internet, the router swaps its address for the public one and records the request in the table. When the reply comes back, the table tells it exactly who to deliver it to."
+        },
+        {
+          "h": "Why is NAT extra security?",
+          "b": "From outside, the internet sees only one address — the router's. Nobody outside knows your devices or their addresses. This is not a replacement for a firewall, but it is a free extra layer of protection that comes with the translation."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "At home: your phone is 192.168.1.15 and the laptop is 192.168.1.20 — both reach the internet with the same public address of the router. The router is the one that knows which reply belongs to whom."
+      },
+      "tip": "Remember: private inside, public outside, and NAT is the translator in the middle.",
+      "tryIt": "Try it yourself: watch the NAT table translate"
+    },
+    "subnet-intro": {
+      "title": "What Is a Subnet — and Why Split?",
+      "short": "Why split one big network into small ones?",
+      "minutes": "10",
+      "intro": "Imagine a company with 200 devices on one network: any device that shouts a broadcast, all 200 devices hear it. Traffic, slowness, and if someone hacks one device they can reach everything. The solution? Split the big network into small networks — each one is called a subnet.",
+      "sections": [
+        {
+          "h": "The broadcast domain",
+          "b": "A broadcast is a message sent to every device on the network. In a big network, these messages flood the network and choke it. When we split, each subnet gets its own broadcast domain — the message reaches only that subnet's devices, not the whole company."
+        },
+        {
+          "h": "Security and organization",
+          "b": "Splitting is not just speed — it is security. The accounting department sits in its own subnet, and sales in another. If one department gets breached, the others are protected. And organization is easier: every department has a known address range."
+        },
+        {
+          "h": "Splitting takes from the addresses",
+          "b": "Nothing is free: the more you split, the smaller each subnet gets and the fewer devices it can hold. That is why we must calculate correctly — and that is what we will learn in the next subnetting lesson."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "A company has 3 departments: accounting (50 devices), sales (30 devices), and management (10 devices). Instead of all 90 devices living in one network, we make 3 subnets — each department in its own network, and each department's broadcasts never reach the others."
+      },
+      "tip": "A subnet = a small network inside a big network. Splitting = speed + security + organization.",
+      "tryIt": "Try it yourself: move the slider and see the split"
+    },
+    "cidr": {
+      "title": "CIDR — The Slash and the Number",
+      "short": "What do /24 and /26 mean?",
+      "minutes": "9",
+      "intro": "Instead of writing the long mask 255.255.255.0 every time, we shorten it: /24. That number says how many of the IP's 32 bits belong to the network. And the bigger the number, the smaller the network — the most important relationship in this lesson.",
+      "sections": [
+        {
+          "h": "The number decides the network size",
+          "b": "/24 means 24 bits for the network and 8 bits for devices — 256 addresses. /25 means 128 addresses. /26 means 64 addresses. Every bit you add to the network cuts the addresses in half. An inverse relationship you must remember."
+        },
+        {
+          "h": "From CIDR to mask",
+          "b": "/26 means the first 26 bits are all 1: the first three octets are all 255, and the fourth octet has only 2 bits (128+64=192) — so the mask is 255.255.255.192. The rule: fill the bits from the left, and every 8 bits make an octet of 255."
+        },
+        {
+          "h": "The golden table",
+          "b": "/24 = 256 addresses (254 usable), /25 = 128 (126), /26 = 64 (62), /27 = 32 (30), /28 = 16 (14), /29 = 8 (6), /30 = 4 (2). Why minus 2? Because the first address is the network's name and the last is the broadcast — neither can be given to a device."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "A company needs a network for 60 devices: /25 (126 usable) is wastefully big, and /26 (62 usable) fits exactly. The right choice saves addresses for the other departments — and that is the art of subnetting."
+      },
+      "tip": "Remember: /24 → 256, /25 → 128, /26 → 64, /27 → 32, /28 → 16. And subtract 2 from each to get the usable hosts.",
+      "tryIt": "Try it yourself: move the CIDR and see the mask and addresses"
+    },
+    "subnetting": {
+      "title": "Subnetting — The Magic Number",
+      "short": "The flagship lesson: split any network in 3 steps",
+      "minutes": "15",
+      "intro": "One day, a PC called PC-01 was connected to the network and got the address 192.168.1.191/26. Everything looked fine: the cable was in, Wi-Fi was on, the address was typed correctly. But the PC never connected to the internet. Why? Because 192.168.1.191 is not a device address at all — it is the broadcast address! If you understand this lesson, you will know why — and you will solve any subnetting problem in under a minute.",
+      "sections": [
+        {
+          "h": "The Magic Number",
+          "b": "The Magic Number is the magic value that splits the network: it equals 256 minus the mask octet. In /26 the mask is 192, so the Magic Number = 256 − 192 = 64. That number is the size of each subnet — and subnets start at its multiples: 0, 64, 128, 192."
+        },
+        {
+          "h": "Network ID and Broadcast",
+          "b": "Every subnet has a first address and a last address — and both are sacred and can never be given to devices. The first address is the Network ID: the name of the network itself. The last address is the Broadcast: a message sent to every device on the network. The addresses in between are the Usable Range — those are the ones given to devices."
+        },
+        {
+          "h": "The 3 steps",
+          "b": "Step 1: calculate the Magic Number = 256 − the mask octet. Step 2: find the biggest multiple of the Magic Number that is smaller than or equal to the IP's octet — that is the Network ID. Step 3: the Broadcast is the address right before the next subnet starts. Example: 192.168.1.191/26 → Magic Number 64, biggest multiple ≤ 191 is 128 → Network ID is 192.168.1.128, and the next subnet starts at 192 → Broadcast is 192.168.1.191. And that is why the PC that got .191 could never connect — it got a broadcast address, not a device address!"
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "Take 192.168.1.130/26: Magic Number 64, biggest multiple ≤ 130 is 128 → Network ID is 192.168.1.128, the next subnet starts at 192 → Broadcast is 192.168.1.191, and the Usable Range runs from 192.168.1.129 to 192.168.1.190 — 62 devices can work on this subnet. And if someone hands you .191 or .128, know instantly that it is an address that will not work."
+      },
+      "tip": "But there is a problem: /26 gives 62 hosts to every department — what if one department needs 100 hosts and another needs only 10? Equal-sized subnets do not fit everyone... The solution is in the next lesson: VLSM.",
+      "tryIt": "Try it yourself: the calculator and the step-by-step solver"
+    },
+    "vlsm": {
+      "title": "VLSM — Splitting to Fit the Need",
+      "short": "Every department gets exactly what it needs — no waste",
+      "minutes": "12",
+      "intro": "In the last lesson we found the problem: equal splitting wastes addresses. A department needing 100 hosts gets a 62-host network, and a department needing 10 hosts also gets 62 — a huge waste. VLSM is the solution: split the network in different sizes, each department exactly what it needs.",
+      "sections": [
+        {
+          "h": "The idea: start with the biggest",
+          "b": "The golden rule of VLSM: sort the departments from biggest to smallest, and start with the biggest first. Why? Because the big network needs one large connected block, and if you start small you will fragment the addresses and find no room for the big one later."
+        },
+        {
+          "h": "Example: 100, 50 and 10",
+          "b": "Network 192.168.1.0/24 and a department needs 100 hosts: it takes /25 (126 usable) from 0 to 127. The second needs 50: it takes /26 (62 usable) from 128 to 191. The third needs 10: it takes /28 (14 usable) from 192 to 207. Each one got exactly what it needed, and the rest (208 to 255) is still free for the future."
+        },
+        {
+          "h": "VLSM in the exam",
+          "b": "VLSM problems always appear in the CCNA exam. The steps: sort descending, pick the right CIDR for each department (the smallest block that fits the need + 2), and allocate in order without leaving gaps. If you get the order wrong, everything after it changes."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "A company has 3 departments: sales 100 devices, support 50, management 10 — all on 192.168.1.0/24. With VLSM: sales gets /25, support gets /26, management gets /28. If we had split equally with /26 for everyone, sales would not have fit — and we would have had to buy another network."
+      },
+      "tip": "Remember: VLSM = Variable Length Subnet Mask — the mask changes with the need. Sort descending, start with the biggest.",
+      "tryIt": "Try it yourself: allocate the departments with the tool"
+    },
+    "osi": {
+      "title": "The OSI Model — The 7 Layers",
+      "short": "The complete map of a data's journey",
+      "minutes": "12",
+      "intro": "Everything you learned so far — the IP, the port, DNS — each one lives in a specific layer. The OSI model is the map that organizes all of it: 7 layers, each with its own job, and data passes through them one by one, top to bottom when leaving, bottom to top when arriving.",
+      "sections": [
+        {
+          "h": "The 7 layers, top to bottom",
+          "b": "Application (7) — what you see: the browser and email. Presentation (6) — encryption and compression. Session (5) — managing sessions. Transport (4) — TCP, UDP and ports. Network (3) — IP and routing. Data Link (2) — MAC and switches. Physical (1) — cables and signals."
+        },
+        {
+          "h": "A sentence to remember them",
+          "b": "Top to bottom: 'All People Seem To Need Data Processing' — the first letter of each word is the first letter of each layer. Bottom to top, read it backwards: 'Please Do Not Throw Sausage Pizza Away'. Pick the sentence you like and memorize it."
+        },
+        {
+          "h": "Encapsulation",
+          "b": "As data goes down, it gets wrapped: each layer adds its own header — like putting a letter in an envelope, and the envelope in a box. The receiving device unwraps it layer by layer until it reaches the original message. That is what lets different devices understand each other."
+        }
+      ],
+      "example": {
+        "h": "A real-life example",
+        "b": "When you send a WhatsApp message: the app writes it (7), it gets compressed and encrypted (6), the session opens (5), TCP splits it and adds the port (4), IP adds the addresses (3), MAC adds the device address (2), and the cable or Wi-Fi sends the signal (1). On the other side, each layer unwraps what its matching layer did."
+      },
+      "tip": "OSI is the map of the whole course: every lesson you learned lives in one of these layers. If you understand the map, you understand networking.",
+      "tryIt": "Try it yourself: click each layer and see its job"
+    }
+  },
+  "quiz": {
+    "topology": [
+      {
+        "q": "In which topology does every device connect to one central device?",
+        "options": [
+          "Bus",
+          "Star",
+          "Ring",
+          "Mesh"
+        ],
+        "answer": 1,
+        "why": "Star: every device connects to the switch or router in the middle."
+      },
+      {
+        "q": "What is the weakness of the Star topology?",
+        "options": [
+          "Very slow",
+          "Single point of failure — the central device",
+          "Very expensive",
+          "Does not work with Wi-Fi"
+        ],
+        "answer": 1,
+        "why": "If the central device fails, the whole network stops."
+      },
+      {
+        "q": "Which topology is almost impossible to bring down and is used in banks?",
+        "options": [
+          "Bus",
+          "Ring",
+          "Mesh",
+          "Star"
+        ],
+        "answer": 2,
+        "why": "Mesh: every device connects to every other device, so there is no single point of failure."
+      },
+      {
+        "q": "In a Bus topology, if the main cable breaks, what happens?",
+        "options": [
+          "Nothing",
+          "Only one device stops",
+          "The whole network stops",
+          "Speed increases"
+        ],
+        "answer": 2,
+        "why": "All devices share the same cable — if it breaks, everything stops."
+      }
+    ],
+    "ip": [
+      {
+        "q": "How many octets does an IP address have?",
+        "options": [
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "answer": 2,
+        "why": "4 octets separated by dots, each one 8 bits."
+      },
+      {
+        "q": "What is the biggest number possible in one octet?",
+        "options": [
+          "99",
+          "128",
+          "255",
+          "256"
+        ],
+        "answer": 2,
+        "why": "An octet is 8 bits — from 0 to 255."
+      },
+      {
+        "q": "Which of these is a private address?",
+        "options": [
+          "8.8.8.8",
+          "192.168.1.10",
+          "142.250.1.1",
+          "1.1.1.1"
+        ],
+        "answer": 1,
+        "why": "192.168.x.x is one of the private ranges."
+      },
+      {
+        "q": "How many bits is a full IP address?",
+        "options": [
+          "16",
+          "24",
+          "32",
+          "64"
+        ],
+        "answer": 2,
+        "why": "4 octets × 8 bits = 32 bits."
+      }
+    ],
+    "dhcp": [
+      {
+        "q": "What is the job of DHCP?",
+        "options": [
+          "Translating names",
+          "Handing out IP addresses automatically",
+          "Protecting the network",
+          "Speeding up the internet"
+        ],
+        "answer": 1,
+        "why": "DHCP hands out IP addresses to devices without manual work."
+      },
+      {
+        "q": "What is the first step of DORA?",
+        "options": [
+          "Offer",
+          "Request",
+          "Discover",
+          "Acknowledge"
+        ],
+        "answer": 2,
+        "why": "Discover: the device asks — is anyone handing out addresses?"
+      },
+      {
+        "q": "What does a lease mean in DHCP?",
+        "options": [
+          "A permanent address forever",
+          "A temporary rental of the address that renews",
+          "The Wi-Fi password",
+          "The network name"
+        ],
+        "answer": 1,
+        "why": "The address is rented for a limited time and renews automatically while the device is still on."
+      },
+      {
+        "q": "If two devices get the same IP address, what happens?",
+        "options": [
+          "The network speeds up",
+          "Neither will work properly",
+          "No problem",
+          "The router shuts down"
+        ],
+        "answer": 1,
+        "why": "A duplicate address causes a conflict — DHCP exists to prevent that."
+      }
+    ],
+    "dns": [
+      {
+        "q": "What does DNS do?",
+        "options": [
+          "Hands out IP addresses",
+          "Turns website names into IP addresses",
+          "Protects from viruses",
+          "Runs the Wi-Fi"
+        ],
+        "answer": 1,
+        "why": "DNS is the internet's phone book: name → number."
+      },
+      {
+        "q": "Who does your device ask first for a site's address?",
+        "options": [
+          "The Root Server",
+          "Your provider's resolver",
+          "Google's server",
+          "The router"
+        ],
+        "answer": 1,
+        "why": "The resolver is the first stop on the lookup journey."
+      },
+      {
+        "q": "Why do sites open faster the second time?",
+        "options": [
+          "The internet gets faster",
+          "The answer is saved in the cache",
+          "The browser enlarges the font",
+          "The server moves closer"
+        ],
+        "answer": 1,
+        "why": "The cache saves the translation so the whole journey is not needed again."
+      },
+      {
+        "q": "If DNS goes down, what happens?",
+        "options": [
+          "The internet looks dead even though the cables work",
+          "Wi-Fi turns off",
+          "The phone shuts down",
+          "Nothing"
+        ],
+        "answer": 0,
+        "why": "Without translating names, no device knows where to go."
+      }
+    ],
+    "port": [
+      {
+        "q": "What is the HTTPS port?",
+        "options": [
+          "80",
+          "443",
+          "53",
+          "22"
+        ],
+        "answer": 1,
+        "why": "443 for secure sites, 80 for normal ones."
+      },
+      {
+        "q": "What is the DNS port?",
+        "options": [
+          "80",
+          "25",
+          "53",
+          "443"
+        ],
+        "answer": 2,
+        "why": "53 is the DNS port."
+      },
+      {
+        "q": "What is a port like?",
+        "options": [
+          "The building address",
+          "The apartment number",
+          "The street name",
+          "The phone number"
+        ],
+        "answer": 1,
+        "why": "The IP is the building address, the port is the apartment number — it picks the service."
+      },
+      {
+        "q": "Which protocol guarantees data arrives in order?",
+        "options": [
+          "UDP",
+          "TCP",
+          "HTTP",
+          "DNS"
+        ],
+        "answer": 1,
+        "why": "TCP is guaranteed and ordered; UDP is fast and does not wait for confirmation."
+      }
+    ],
+    "firewall": [
+      {
+        "q": "What does a firewall do?",
+        "options": [
+          "Speeds up the internet",
+          "Decides which packets enter and which are blocked",
+          "Hands out IP addresses",
+          "Translates names"
+        ],
+        "answer": 1,
+        "why": "The firewall is the doorman: it has rules and applies them to every packet."
+      },
+      {
+        "q": "What is the golden rule of firewalls?",
+        "options": [
+          "Allow All",
+          "Default Deny — block all, allow only what you need",
+          "Open all ports",
+          "Turn off the router"
+        ],
+        "answer": 1,
+        "why": "Block everything, and allow only what you really need."
+      },
+      {
+        "q": "What does stateful firewall mean?",
+        "options": [
+          "Forgets everything",
+          "Remembers connections that started from inside",
+          "Works with no rules",
+          "Allows everything"
+        ],
+        "answer": 1,
+        "why": "It remembers you requested the page, so it allows the reply back — and blocks any connection started from outside on its own."
+      },
+      {
+        "q": "If you download a virus file yourself, will the firewall stop you?",
+        "options": [
+          "Yes, always",
+          "No — you opened the door yourself",
+          "It blocks only the virus",
+          "It shuts down the device"
+        ],
+        "answer": 1,
+        "why": "The firewall blocks unauthorized access, not your own choices."
+      }
+    ],
+    "nat": [
+      {
+        "q": "What does NAT do?",
+        "options": [
+          "Translates private addresses to one public address",
+          "Hands out IP addresses",
+          "Protects from viruses",
+          "Translates names"
+        ],
+        "answer": 0,
+        "why": "NAT is the translator between your network and the internet."
+      },
+      {
+        "q": "Why did we need NAT in the first place?",
+        "options": [
+          "The internet is slow",
+          "Public IPv4 addresses are limited",
+          "Routers are expensive",
+          "Wi-Fi is weak"
+        ],
+        "answer": 1,
+        "why": "Only about 4 billion addresses, and there are far more devices than that."
+      },
+      {
+        "q": "How does the router know who a reply belongs to?",
+        "options": [
+          "It asks every device",
+          "From the translation table",
+          "From the device name",
+          "It sends the reply to everyone"
+        ],
+        "answer": 1,
+        "why": "The NAT table records every request, so when the reply returns it knows who to deliver it to."
+      },
+      {
+        "q": "From the outside, what does the internet see of your network?",
+        "options": [
+          "Every device and its address",
+          "Just one public address — the router's",
+          "Nothing",
+          "All the ports"
+        ],
+        "answer": 1,
+        "why": "That adds an extra layer of protection: your devices inside are not visible from outside."
+      }
+    ],
+    "subnet-intro": [
+      {
+        "q": "Why split a big network into subnets?",
+        "options": [
+          "For looks",
+          "To reduce broadcasts and add security and organization",
+          "To save cables",
+          "To slow down"
+        ],
+        "answer": 1,
+        "why": "Splitting = speed + security + organization."
+      },
+      {
+        "q": "What is a broadcast domain?",
+        "options": [
+          "A set of devices that hear the same broadcast",
+          "A cable type",
+          "A server name",
+          "A specific port"
+        ],
+        "answer": 0,
+        "why": "When we split, each subnet gets its own broadcast domain."
+      },
+      {
+        "q": "A company has 3 departments — what is best?",
+        "options": [
+          "One network for all",
+          "One subnet per department",
+          "No network",
+          "A router per device"
+        ],
+        "answer": 1,
+        "why": "Each department in its own subnet: security, organization and less traffic."
+      },
+      {
+        "q": "What does splitting cost?",
+        "options": [
+          "Only speed",
+          "Each subnet gets smaller and holds fewer devices",
+          "Cables",
+          "Nothing"
+        ],
+        "answer": 1,
+        "why": "That is why we must calculate correctly before splitting."
+      }
+    ],
+    "cidr": [
+      {
+        "q": "How many addresses is /24?",
+        "options": [
+          "64",
+          "128",
+          "256",
+          "512"
+        ],
+        "answer": 2,
+        "why": "8 host bits = 2^8 = 256 addresses."
+      },
+      {
+        "q": "How many usable hosts in /26?",
+        "options": [
+          "64",
+          "62",
+          "60",
+          "126"
+        ],
+        "answer": 1,
+        "why": "64 addresses minus 2 (Network ID and Broadcast) = 62."
+      },
+      {
+        "q": "What is the mask of /26?",
+        "options": [
+          "255.255.255.0",
+          "255.255.255.128",
+          "255.255.255.192",
+          "255.255.255.224"
+        ],
+        "answer": 2,
+        "why": "26 bits: first three octets 255, fourth is 128+64 = 192."
+      },
+      {
+        "q": "Why do we subtract 2 from the address count?",
+        "options": [
+          "Just in case",
+          "First address is Network ID and last is Broadcast — they cannot be assigned",
+          "For the router",
+          "A math mistake"
+        ],
+        "answer": 1,
+        "why": "Both are sacred: one is the network's name, the other is a message to all."
+      }
+    ],
+    "subnetting": [
+      {
+        "q": "What is the broadcast of 192.168.1.191/26?",
+        "options": [
+          "192.168.1.128",
+          "192.168.1.191",
+          "192.168.1.192",
+          "192.168.1.255"
+        ],
+        "answer": 1,
+        "why": "The subnet is 128, the next one is 192, so the broadcast is the one before: 191."
+      },
+      {
+        "q": "What is the Magic Number of /26?",
+        "options": [
+          "32",
+          "64",
+          "128",
+          "192"
+        ],
+        "answer": 1,
+        "why": "256 − 192 = 64."
+      },
+      {
+        "q": "How many usable hosts in /26?",
+        "options": [
+          "30",
+          "62",
+          "126",
+          "254"
+        ],
+        "answer": 1,
+        "why": "64 − 2 = 62."
+      },
+      {
+        "q": "What is the Network ID of 192.168.1.130/26?",
+        "options": [
+          "192.168.1.0",
+          "192.168.1.64",
+          "192.168.1.128",
+          "192.168.1.192"
+        ],
+        "answer": 2,
+        "why": "The biggest multiple of 64 that is ≤ 130 is 128."
+      },
+      {
+        "q": "What is the usable range of 192.168.1.0/26?",
+        "options": [
+          "0.1 – 0.62",
+          "0.0 – 0.63",
+          "1.1 – 1.62",
+          "0.1 – 0.63"
+        ],
+        "answer": 0,
+        "why": "From .1 to .62 — .0 is the network name and .63 is the broadcast."
+      },
+      {
+        "q": "Can we assign the Network ID to a device?",
+        "options": [
+          "Yes, normally",
+          "No — it is the name of the network itself",
+          "Yes if there is nothing else",
+          "Yes, only in /26"
+        ],
+        "answer": 1,
+        "why": "The Network ID and the Broadcast can never be given to devices."
+      },
+      {
+        "q": "What is the broadcast of 192.168.1.64/26?",
+        "options": [
+          "192.168.1.64",
+          "192.168.1.127",
+          "192.168.1.128",
+          "192.168.1.191"
+        ],
+        "answer": 1,
+        "why": "The subnet is 64, the next one is 128, so the broadcast is 127."
+      },
+      {
+        "q": "How many subnets does /26 make out of a /24?",
+        "options": [
+          "2",
+          "4",
+          "8",
+          "16"
+        ],
+        "answer": 1,
+        "why": "The multiples are 0, 64, 128, 192 — 4 subnets."
+      },
+      {
+        "q": "A department needs 100 hosts, but /26 gives 62 — what is the solution?",
+        "options": [
+          "Split more",
+          "Use a bigger subnet like /25, or VLSM",
+          "Give them broadcast addresses",
+          "No solution"
+        ],
+        "answer": 1,
+        "why": "Equal splitting does not fit everyone — VLSM is the solution."
+      },
+      {
+        "q": "What is 256 − 192?",
+        "options": [
+          "32",
+          "64",
+          "128",
+          "192"
+        ],
+        "answer": 1,
+        "why": "That is the Magic Number of /26."
+      }
+    ],
+    "vlsm": [
+      {
+        "q": "What does VLSM stand for?",
+        "options": [
+          "Splitting in variable sizes based on need",
+          "Equal splitting for everyone",
+          "A router type",
+          "A new protocol"
+        ],
+        "answer": 0,
+        "why": "Variable Length Subnet Mask — the mask changes with the need."
+      },
+      {
+        "q": "What is the first step of VLSM?",
+        "options": [
+          "Start with the smallest department",
+          "Sort departments from biggest to smallest",
+          "Split equally",
+          "Pick any order"
+        ],
+        "answer": 1,
+        "why": "Start with the biggest first, because the big block needs connected space."
+      },
+      {
+        "q": "A department needs 100 hosts — the smallest CIDR that fits it?",
+        "options": [
+          "/25",
+          "/26",
+          "/27",
+          "/28"
+        ],
+        "answer": 0,
+        "why": "/25 gives 126 usable — /26 gives only 62, not enough."
+      },
+      {
+        "q": "A department needs 10 hosts on 192.168.1.0/24 — after sales took /25 and support took /26, what does management take?",
+        "options": [
+          "/25",
+          "/26",
+          "/28 from 192",
+          "/30 from 192"
+        ],
+        "answer": 2,
+        "why": "/28 gives 14 usable — enough for 10, and it starts at 192 right after /26 ends at 191."
+      }
+    ],
+    "osi": [
+      {
+        "q": "How many layers does the OSI model have?",
+        "options": [
+          "4",
+          "5",
+          "7",
+          "9"
+        ],
+        "answer": 2,
+        "why": "7 layers."
+      },
+      {
+        "q": "Which layer does IP live in?",
+        "options": [
+          "Application",
+          "Transport",
+          "Network",
+          "Physical"
+        ],
+        "answer": 2,
+        "why": "Layer 3 — Network: IP and routing."
+      },
+      {
+        "q": "Which layer do ports and TCP live in?",
+        "options": [
+          "Application",
+          "Transport",
+          "Data Link",
+          "Session"
+        ],
+        "answer": 1,
+        "why": "Layer 4 — Transport."
+      },
+      {
+        "q": "What is encapsulation?",
+        "options": [
+          "Deleting data",
+          "Each layer adds its header on the way down",
+          "Encrypting Wi-Fi",
+          "Splitting the network"
+        ],
+        "answer": 1,
+        "why": "Like a letter in an envelope, and the envelope in a box — the other device unwraps it layer by layer."
+      }
+    ]
+  },
+  "tools": {
+    "title": "Hands-on tools",
+    "calcTitle": "Subnet Calculator",
+    "calcHint": "Type an IP and a CIDR — example: 192.168.1.130/26",
+    "ipLabel": "IP address",
+    "cidrLabel": "CIDR",
+    "calculate": "Calculate",
+    "invalid": "Type a valid IP like 192.168.1.130 and a CIDR between 0 and 32",
+    "networkId": "Network ID",
+    "broadcast": "Broadcast",
+    "usableRange": "Usable Range",
+    "usableHosts": "Usable hosts",
+    "totalAddresses": "Total addresses",
+    "mask": "Subnet Mask",
+    "magicNumber": "Magic Number",
+    "numberLine": "Number line — subnets in this octet",
+    "yourSubnet": "Your subnet",
+    "networkName": "Network name — never for a device",
+    "broadcastNote": "Message to all — never for a device",
+    "usableNote": "Device addresses",
+    "solverTitle": "Step-by-step solver — the 3 steps",
+    "solverHint": "Click “Next step” and follow the solution",
+    "nextStep": "Next step",
+    "restart": "Start over",
+    "step1": "Step 1 — The Magic Number",
+    "step2": "Step 2 — The Network ID",
+    "step3": "Step 3 — The Broadcast",
+    "step1b": "256 − the mask octet",
+    "step2b": "Biggest multiple of the Magic Number ≤ the IP octet",
+    "step3b": "Broadcast = the address just before the next subnet starts",
+    "result": "Result",
+    "quizTitle": "Test yourself",
+    "quizHint": "Answer all questions — you need at least 70% to unlock the next lesson",
+    "check": "Check",
+    "correct": "Correct! ✓",
+    "wrong": "Wrong — read the explanation",
+    "nextQ": "Next question",
+    "seeResult": "See result",
+    "passed": "Congratulations! You passed the quiz 🎉",
+    "failed": "Not yet — review the lesson and try again",
+    "retry": "Try again",
+    "questionOf": "Question",
+    "of": "of",
+    "unlocked": "The next lesson is unlocked!",
+    "sendRequest": "Send a request to the internet",
+    "replyReturns": "The reply returns — see who the table delivers it to",
+    "clearNat": "Clear the table",
+    "publicIp": "The router's public address",
+    "privateIp": "Private address",
+    "publicPort": "Public port",
+    "allocate": "Allocate the departments",
+    "allocated": "Allocated — every department got what it needed",
+    "dept": "Department",
+    "needs": "Needs",
+    "hosts": "hosts",
+    "range": "Range",
+    "waste": "Left for the future",
+    "subnetsCount": "Number of subnets",
+    "hostsEach": "hosts per subnet",
+    "broadcastDomains": "Broadcast domains",
+    "lookup": "Look up",
+    "domain": "Domain name",
+    "answer": "Answer",
+    "device": "Device",
+    "server": "Server",
+    "protocol": "Protocol",
+    "destPort": "Destination port",
+    "source": "Source",
+    "internal": "From inside",
+    "external": "From outside",
+    "testPacket": "Test the packet",
+    "allowed": "ALLOWED ✓ — the packet passed",
+    "denied": "DENIED ✗ — the firewall stopped it",
+    "class": "Class",
+    "type": "Type",
+    "private": "Private",
+    "public": "Public",
+    "networkPart": "Network part",
+    "hostPart": "Host part",
+    "exampleIp": "Example"
+  },
+  "footer": {
+    "note": "Network Series — an original Arabic learning course. All explanations, examples and questions were written for this course, and the teaching content is built on general networking concepts (CCNA).",
+    "rights": "All rights reserved — Network Series"
+  },
+  "lessonsMeta": {
+    "topology": {
+      "icon": "ShareNetwork",
+      "tag": "Basics"
+    },
+    "ip": {
+      "icon": "MapPin",
+      "tag": "Basics"
+    },
+    "dhcp": {
+      "icon": "ArrowsLeftRight",
+      "tag": "Basics"
+    },
+    "dns": {
+      "icon": "BookOpen",
+      "tag": "Basics"
+    },
+    "port": {
+      "icon": "Door",
+      "tag": "Basics"
+    },
+    "firewall": {
+      "icon": "ShieldCheck",
+      "tag": "Security"
+    },
+    "nat": {
+      "icon": "ArrowsLeftRight",
+      "tag": "Security"
+    },
+    "subnet-intro": {
+      "icon": "GridFour",
+      "tag": "Subnetting"
+    },
+    "cidr": {
+      "icon": "Calculator",
+      "tag": "Subnetting"
+    },
+    "subnetting": {
+      "icon": "Star",
+      "tag": "Flagship"
+    },
+    "vlsm": {
+      "icon": "SplitHorizontal",
+      "tag": "Subnetting"
+    },
+    "osi": {
+      "icon": "Stack",
+      "tag": "The full map"
+    }
+  },
+  "osiLayers": [
+    {
+      "n": "Application — 7",
+      "job": "What you see: the browser, email, WhatsApp",
+      "ex": "HTTP, DNS, SMTP"
+    },
+    {
+      "n": "Presentation — 6",
+      "job": "Encryption, compression and data format conversion",
+      "ex": "SSL/TLS, JPEG, MP4"
+    },
+    {
+      "n": "Session — 5",
+      "job": "Opening, managing and closing sessions",
+      "ex": "NetBIOS, RPC"
+    },
+    {
+      "n": "Transport — 4",
+      "job": "Splitting data, ports, and guaranteed delivery",
+      "ex": "TCP, UDP"
+    },
+    {
+      "n": "Network — 3",
+      "job": "Addresses and routing between networks",
+      "ex": "IP, ICMP"
+    },
+    {
+      "n": "Data Link — 2",
+      "job": "MAC addresses and switches inside the network",
+      "ex": "Ethernet, MAC"
+    },
+    {
+      "n": "Physical — 1",
+      "job": "Cables, electrical signals and Wi-Fi",
+      "ex": "Cables, fiber, signals"
+    }
+  ],
+  "ports": [
+    {
+      "p": "80",
+      "s": "HTTP — normal websites",
+      "d": "Unencrypted websites — fast but not secure"
+    },
+    {
+      "p": "443",
+      "s": "HTTPS — secure websites",
+      "d": "Encrypted websites — the one you use every day"
+    },
+    {
+      "p": "53",
+      "s": "DNS",
+      "d": "Translating website names to IP addresses"
+    },
+    {
+      "p": "22",
+      "s": "SSH",
+      "d": "Secure remote access to servers"
+    },
+    {
+      "p": "25",
+      "s": "SMTP — email",
+      "d": "Sending email between servers"
+    },
+    {
+      "p": "3306",
+      "s": "MySQL — databases",
+      "d": "Connecting to MySQL databases"
+    }
+  ],
+  "dora": [
+    {
+      "who": "Device",
+      "msg": "Is anyone here handing out IP addresses? I am a new device!"
+    },
+    {
+      "who": "Server",
+      "msg": "Yes! Take this address: 192.168.1.25 — that is my offer."
+    },
+    {
+      "who": "Device",
+      "msg": "OK, I want this address 192.168.1.25."
+    },
+    {
+      "who": "Server",
+      "msg": "Congratulations! Address 192.168.1.25 is yours for 24 hours."
+    }
+  ],
+  "dnsSteps": [
+    {
+      "n": "The Resolver",
+      "d": "Your device asks your provider's resolver about google.com"
+    },
+    {
+      "n": "The Root Servers",
+      "d": "Do not know? Ask the Root — it knows where the .com servers are"
+    },
+    {
+      "n": "The .com servers",
+      "d": "The .com server says: go to Google's authoritative server"
+    },
+    {
+      "n": "The Authoritative",
+      "d": "google.com = 142.250.185.78 — take the address and go!"
+    }
+  ],
+  "natDevices": [
+    {
+      "name": "Salma's phone",
+      "ip": "192.168.1.15"
+    },
+    {
+      "name": "Omar's laptop",
+      "ip": "192.168.1.20"
+    },
+    {
+      "name": "Living-room TV",
+      "ip": "192.168.1.33"
+    }
+  ],
+  "vlsmDepts": [
+    {
+      "name": "Sales",
+      "need": 100
+    },
+    {
+      "name": "Support",
+      "need": 50
+    },
+    {
+      "name": "Management",
+      "need": 10
+    }
+  ],
+  "topoTypes": [
+    {
+      "id": "star",
+      "name": "Star",
+      "desc": "Every device connects to the central device. The most popular and easiest to maintain."
+    },
+    {
+      "id": "bus",
+      "name": "Bus",
+      "desc": "All devices share one cable. Cheap, but if the cable breaks everything stops."
+    },
+    {
+      "id": "ring",
+      "name": "Ring",
+      "desc": "Devices form a circle, each passing data to the next until it arrives."
+    },
+    {
+      "id": "mesh",
+      "name": "Mesh",
+      "desc": "Every device connects to every other. Very expensive, but almost impossible to bring down."
+    }
+  ]
+}
