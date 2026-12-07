@@ -31,7 +31,9 @@
     "stat1": "interactive lessons",
     "stat2": "quiz questions",
     "stat3": "hands-on tools",
-    "stat4": "zero memorization"
+    "stat4": "zero memorization",
+    "photoAlt": "Network cabling in a server rack",
+    "photoCap": "Patch panel and cabling in a Cairo data room — the same thing the topology lesson draws on a whiteboard."
   },
   "how": {
     "title": "How does this course work?",

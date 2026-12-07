@@ -200,6 +200,18 @@ export default function App() {
                 </div>
               ))}
             </div>
+
+            <figure className="mx-auto mt-10 max-w-4xl overflow-hidden rounded-3xl border border-[#3d1a1a] bg-[#1c0a0a] text-start">
+              <img
+                src="/photos/hero.jpg"
+                alt={t('hero.photoAlt')}
+                className="h-56 w-full object-cover sm:h-80"
+                loading="lazy"
+              />
+              <figcaption className="px-4 py-3 text-sm font-bold leading-relaxed text-[#c9a9a9]">
+                {t('hero.photoCap')}
+              </figcaption>
+            </figure>
           </section>
 
           {/* Progress */}
